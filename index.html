@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JNS Academic Monitoring and Teacher Accountability System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="school-badge">JNS</div>
+      <p class="app-name">JNS Academic Monitoring and Teacher Accountability System</p>
+      <h1>Jhapa National School</h1>
+      <p>Mechinagar-7, Itabhatta, Jhapa, Nepal</p>
+      <p>Phone/WhatsApp: 9828682184</p>
+      <strong>Where Learning Comes Alive</strong>
+
+      <form id="loginForm" class="login-form">
+        <label>Username<input id="loginUsername" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button type="submit">🔐 Login</button>
+      </form>
+
+      <div class="demo-login">
+        <p><strong>Demo users</strong></p>
+        <p>Principal: principal / 1234</p>
+        <p>Admin: admin / 1234</p>
+        <p>Teacher: teacher / 1234</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <header class="school-header">
+      <div>
+        <p class="app-name">JNS Academic Monitoring and Teacher Accountability System</p>
+        <h1>Jhapa National School</h1>
+        <p>Mechinagar-7, Itabhatta, Jhapa, Nepal | Phone/WhatsApp: 9828682184</p>
+        <strong>Where Learning Comes Alive</strong>
+      </div>
+      <div class="user-tools">
+        <span id="loggedInUser" class="badge"></span>
+        <button id="logoutBtn" type="button" class="secondary">Logout</button>
+      </div>
+    </header>
+
+    <div class="top-tools">
+      <label class="global-search">🔎 Global Search
+        <input id="globalSearchBox" placeholder="Search student, teacher, class, subject, chapter, parent phone, report">
+      </label>
+      <div id="globalSearchResults" class="search-results hidden"></div>
+    </div>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Main navigation">
+        <button class="nav-btn active" data-page="principal" data-roles="Principal">🏠 Principal</button>
+        <button class="nav-btn" data-page="dashboard" data-roles="Principal,Admin">📊 Dashboard</button>
+        <button class="nav-btn" data-page="alerts" data-roles="Principal">🔔 Alerts</button>
+        <button class="nav-btn" data-page="teachers" data-roles="Principal,Admin">👩‍🏫 Teachers</button>
+        <button class="nav-btn" data-page="students" data-roles="Principal,Admin">🎒 Students</button>
+        <button class="nav-btn" data-page="chapters" data-roles="Principal,Admin">📚 Subjects</button>
+        <button class="nav-btn" data-page="lessonPlans" data-roles="Principal,Teacher">📝 Lesson Plan</button>
+        <button class="nav-btn" data-page="activities" data-roles="Principal,Teacher">✅ Activity</button>
+        <button class="nav-btn" data-page="support" data-roles="Principal,Teacher">🧩 Support</button>
+        <button class="nav-btn" data-page="parents" data-roles="Principal,Teacher">☎ Parent Follow-up</button>
+        <button class="nav-btn" data-page="attendance" data-roles="Principal,Teacher">📅 Attendance</button>
+        <button class="nav-btn" data-page="homework" data-roles="Principal,Teacher">📘 Homework/Copy</button>
+        <button class="nav-btn" data-page="practical" data-roles="Principal,Teacher">🔬 Practical Work</button>
+        <button class="nav-btn" data-page="cas" data-roles="Principal,Teacher">⭐ CAS</button>
+        <button class="nav-btn" data-page="ali" data-roles="Principal,Teacher">📈 ALI</button>
+        <button class="nav-btn" data-page="performance" data-roles="Principal">🏅 Performance</button>
+        <button class="nav-btn" data-page="observations" data-roles="Principal">👁 Observation</button>
+        <button class="nav-btn" data-page="reports" data-roles="Principal,Admin,Teacher">🖨 Reports</button>
+        <button class="nav-btn" data-page="backup" data-roles="Principal,Admin">💾 Backup</button>
+      </nav>
+
+      <main>
+        <section id="principal" class="page active">
+          <div class="page-title">
+            <h2>Principal Dashboard</h2>
+            <p id="principalDateLine">Daily academic monitoring view.</p>
+          </div>
+          <div id="principalCards" class="card-grid"></div>
+          <div id="principalAlerts" class="alert-grid"></div>
+
+          <div class="two-column">
+            <div class="panel">
+              <h3>Teacher Submission Today</h3>
+              <div class="principal-list-wrap">
+                <div>
+                  <h4>Submitted</h4>
+                  <ul id="submittedTeachers" class="status-list"></ul>
+                </div>
+                <div>
+                  <h4>Not Submitted</h4>
+                  <ul id="missingTeachers" class="status-list warning-list"></ul>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Internal Alert Panel</h3>
+              <div id="quickAlertList" class="summary-list"></div>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="panel"><h3>Class-wise Understanding</h3><div id="principalClassBars" class="bars"></div></div>
+            <div class="panel"><h3>Subject-wise Weak Areas</h3><div id="principalSubjectBars" class="bars"></div></div>
+            <div class="panel"><h3>Teacher-wise Completion</h3><div id="principalTeacherBars" class="bars"></div></div>
+            <div class="panel"><h3>Homework Completion Rate</h3><div id="principalHomeworkBars" class="bars"></div></div>
+            <div class="panel"><h3>CAS Average by Class</h3><div id="principalCasBars" class="bars"></div></div>
+            <div class="panel"><h3>Attendance Trend</h3><div id="principalAttendanceBars" class="bars"></div></div>
+          </div>
+
+          <div class="two-column">
+            <div class="panel">
+              <h3>Students Needing Parent Follow-up</h3>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead><tr><th>Student</th><th>Class</th><th>Reason</th><th>Phone</th><th>Status</th></tr></thead>
+                  <tbody id="dashboardParentRows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Repeatedly Absent Students</h3>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead><tr><th>Student</th><th>Class</th><th>Absent Count</th><th>Last Absent</th></tr></thead>
+                  <tbody id="dashboardAbsentRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-column">
+            <div class="panel"><h3>Weekly Summary Report</h3><div id="weeklySummary" class="summary-list"></div></div>
+            <div class="panel"><h3>Monthly Summary Report</h3><div id="monthlySummary" class="summary-list"></div></div>
+          </div>
+        </section>
+
+        <section id="dashboard" class="page">
+          <div class="page-title"><h2>Academic Dashboard</h2><p>School-wide progress and recent records.</p></div>
+          <div id="summaryCards" class="card-grid"></div>
+          <div class="two-column">
+            <div class="panel"><h3>Class-wise Understanding</h3><div id="classBars" class="bars"></div></div>
+            <div class="panel"><h3>Subject-wise Progress</h3><div id="subjectBars" class="bars"></div></div>
+          </div>
+          <div class="panel">
+            <h3>Recent Activity Records</h3>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Class</th><th>Subject</th><th>Topic</th><th>Completion</th></tr></thead><tbody id="recentActivities"></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="alerts" class="page">
+          <div class="page-title"><h2>Notifications / Alerts</h2><p>Automatic academic monitoring alerts inside the app.</p></div>
+          <div class="panel filters">
+            <label>Alert Type<select id="alertTypeFilter"><option>All Alerts</option><option>Teacher Missing Submission</option><option>Student Needs Support</option><option>Parent Follow-up Pending</option><option>Attendance Risk</option><option>Homework Incomplete</option><option>Copy Incomplete</option><option>No Practical Activity</option><option>CAS Not Updated</option><option>ALI Not Updated</option></select></label>
+            <button type="button" onclick="printTable('All Alerts', 'alertTable')">Print Alerts</button>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Type</th><th>Message</th><th>Priority</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></div>
+        </section>
+
+        <section id="teachers" class="page">
+          <div class="page-title"><h2>Teacher Management</h2><p>Add, search, print, and export teacher records.</p></div>
+          <form id="teacherForm" class="panel form-grid">
+            <input type="hidden" id="teacherRecordId">
+            <label>Teacher ID<input id="teacherCode" required></label>
+            <label>Teacher name<input id="teacherName" required></label>
+            <label>Phone<input id="teacherPhone"></label>
+            <label>Email<input id="teacherEmail" type="email"></label>
+            <label>Assigned class<select id="teacherClass"></select></label>
+            <label>Assigned subject<select id="teacherSubject"></select></label>
+            <label>Role<input id="teacherRole" placeholder="Class Teacher / Subject Teacher"></label>
+            <label>Join date<input id="teacherJoinDate" type="date"></label>
+            <label>Status<select id="teacherStatus"><option>Active</option><option>Inactive</option></select></label>
+            <label class="full">Notes<textarea id="teacherNotes"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Teacher</button><button type="button" class="secondary" id="clearTeacherForm">Clear</button></div>
+          </form>
+          <div class="panel filters">
+            <input id="teacherSearch" placeholder="Search teacher">
+            <label>Class<select id="teacherFilterClass"></select></label>
+            <label>Subject<select id="teacherFilterSubject"></select></label>
+            <button type="button" id="printTeachers">Print</button>
+            <button type="button" id="exportTeachers">Export CSV</button>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Class</th><th>Subject</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="teacherTable"></tbody></table></div></div>
+        </section>
+
+        <section id="students" class="page">
+          <div class="page-title"><h2>Student Management</h2><p>Manage students, profiles, filters, printing, and CSV export.</p></div>
+          <form id="studentForm" class="panel form-grid">
+            <input type="hidden" id="studentRecordId">
+            <label>Student ID<input id="studentCode" required></label>
+            <label>Full name<input id="studentName" required></label>
+            <label>Roll number<input id="studentRoll"></label>
+            <label>Class<select id="studentClass" required></select></label>
+            <label>Section<input id="studentSection" placeholder="A"></label>
+            <label>Gender<select id="studentGender"><option>Female</option><option>Male</option><option>Other</option></select></label>
+            <label>Date of birth<input id="studentDob" type="date"></label>
+            <label>Parent name<input id="parentName"></label>
+            <label>Parent phone<input id="parentPhone"></label>
+            <label>Address<input id="studentAddress"></label>
+            <label>Admission status<select id="admissionStatus"><option>New</option><option>Old</option></select></label>
+            <label>Learning level<select id="learningLevel"></select></label>
+            <label>Reading level<input id="readingLevel" placeholder="Good / Weak"></label>
+            <label>Writing level<input id="writingLevel" placeholder="Good / Weak"></label>
+            <label>Math level<input id="mathLevel" placeholder="Good / Weak"></label>
+            <label>Discipline level<input id="disciplineLevel" placeholder="Good / Needs care"></label>
+            <label>Attendance risk<select id="attendanceRisk"><option>Normal</option><option>Watch</option><option>Critical</option></select></label>
+            <label class="full">Notes<textarea id="studentNotes"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Student</button><button type="button" class="secondary" id="clearStudentForm">Clear</button></div>
+          </form>
+          <div class="panel filters">
+            <input id="studentSearch" placeholder="Search student">
+            <label>Class<select id="studentFilterClass"></select></label>
+            <label>Level<select id="studentFilterLevel"></select></label>
+            <label>Gender<select id="studentFilterGender"><option>All Genders</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+            <label>Attendance Risk<select id="studentFilterRisk"><option>All Risks</option><option>Normal</option><option>Watch</option><option>Critical</option></select></label>
+            <button type="button" id="printStudents">Print</button>
+            <button type="button" id="exportStudents">Export CSV</button>
+            <button type="button" id="importSampleStudents">Import Sample Students</button>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Roll</th><th>Gender</th><th>Parent</th><th>Phone</th><th>Level</th><th>Risk</th><th>Actions</th></tr></thead><tbody id="studentTable"></tbody></table></div></div>
+        </section>
+
+        <section id="studentProfile" class="page">
+          <div class="page-title"><h2>Student Profile</h2><p>Complete academic profile and improvement timeline.</p></div>
+          <div class="form-actions"><button type="button" id="printStudentProfile">Print Student Profile</button><button type="button" class="secondary" onclick="showPage('students')">Back to Students</button></div>
+          <div id="studentProfileContent" class="panel"></div>
+        </section>
+
+        <section id="chapters" class="page">
+          <div class="page-title"><h2>Subject and Chapter Management</h2><p>Plan chapter progress by class and subject.</p></div>
+          <form id="chapterForm" class="panel form-grid">
+            <input type="hidden" id="chapterRecordId">
+            <label>Class<select id="chapterClass"></select></label>
+            <label>Subject<select id="chapterSubject"></select></label>
+            <label>Chapter name<input id="chapterName" required></label>
+            <label>Unit<input id="chapterUnit"></label>
+            <label>Estimated teaching days<input id="estimatedDays" type="number" min="1"></label>
+            <label>Chapter status<select id="chapterStatus"><option>Not Started</option><option>In Progress</option><option>Completed</option><option>Revision Needed</option></select></label>
+            <label>Practical activity required?<select id="chapterPractical"><option>No</option><option>Yes</option></select></label>
+            <label>Field study required?<select id="chapterField"><option>No</option><option>Yes</option></select></label>
+            <label>Project work required?<select id="chapterProject"><option>No</option><option>Yes</option></select></label>
+            <label>Assessment method<input id="chapterAssessment"></label>
+            <label class="full">Learning outcomes<textarea id="chapterOutcomes"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Chapter</button><button type="button" class="secondary" id="clearChapterForm">Clear</button></div>
+          </form>
+          <div class="panel filters"><label>Class<select id="chapterFilterClass"></select></label><label>Subject<select id="chapterFilterSubject"></select></label></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Class</th><th>Subject</th><th>Chapter</th><th>Unit</th><th>Days</th><th>Status</th><th>Required Work</th><th>Actions</th></tr></thead><tbody id="chapterTable"></tbody></table></div></div>
+          <div class="panel"><h3>Chapter Progress</h3><div id="chapterProgressBars" class="bars"></div></div>
+        </section>
+
+        <section id="lessonPlans" class="page">
+          <div class="page-title"><h2>Daily Lesson Plan Entry</h2><p>Teacher plan before or during class.</p></div>
+          <form id="lessonForm" class="panel form-grid">
+            <input type="hidden" id="lessonRecordId">
+            <label>Date<input id="lessonDate" type="date" required></label>
+            <label>Teacher name<select id="lessonTeacher" required></select></label>
+            <label>Class<select id="lessonClass" required></select></label>
+            <label>Subject<select id="lessonSubject" required></select></label>
+            <label>Chapter<select id="lessonChapter"></select></label>
+            <label>Topic<input id="lessonTopic" required></label>
+            <label>Period number<input id="lessonPeriod" type="number" min="1"></label>
+            <label>Teaching method planned<select id="lessonMethod"></select></label>
+            <label class="full">Learning objectives<textarea id="lessonObjectives"></textarea></label>
+            <label class="full">Materials required<textarea id="lessonMaterials"></textarea></label>
+            <label class="full">Activity planned<textarea id="lessonActivity"></textarea></label>
+            <label class="full">Assessment planned<textarea id="lessonAssessment"></textarea></label>
+            <label class="full">Homework planned<textarea id="lessonHomework"></textarea></label>
+            <label class="full">Expected outcome<textarea id="lessonOutcome"></textarea></label>
+            <label class="full">Principal note<textarea id="lessonPrincipalNote"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Lesson Plan</button><button type="button" class="secondary" id="clearLessonForm">Clear</button></div>
+          </form>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Class</th><th>Subject</th><th>Chapter</th><th>Topic</th><th>Period</th><th>Actions</th></tr></thead><tbody id="lessonTable"></tbody></table></div></div>
+        </section>
+
+        <section id="activities" class="page">
+          <div class="page-title"><h2>Daily Activity Completion Entry</h2><p>Teacher completion, copy checking, homework, and student understanding.</p></div>
+          <form id="activityForm" class="panel form-grid">
+            <input type="hidden" id="activityRecordId">
+            <label>Date<input id="activityDate" type="date" required></label>
+            <label>Teacher name<select id="activityTeacher" required></select></label>
+            <label>Class<select id="activityClass" required></select></label>
+            <label>Subject<select id="activitySubject" required></select></label>
+            <label>Chapter<select id="activityChapter"></select></label>
+            <label>Topic taught<input id="activityTopic" required></label>
+            <label>Period number<input id="activityPeriod" type="number" min="1"></label>
+            <label>Was lesson completed?<select id="lessonCompleted"><option>Yes</option><option>Partially</option><option>No</option></select></label>
+            <label>Board work done?<select id="boardWorkDone"><option>Yes</option><option>No</option></select></label>
+            <label>FD copy work done?<select id="fdCopyDone"><option>Yes</option><option>No</option></select></label>
+            <label>Copy checked?<select id="copyChecked"><option>Yes</option><option>Partially</option><option>No</option></select></label>
+            <label>Homework given?<select id="homeworkGiven"><option>Yes</option><option>No</option></select></label>
+            <label>Homework checked?<select id="homeworkChecked"><option>Yes</option><option>Partially</option><option>No</option></select></label>
+            <label>Practical work done?<select id="practicalDone"><option>No</option><option>Yes</option></select></label>
+            <label>Field study done?<select id="fieldStudyDone"><option>No</option><option>Yes</option></select></label>
+            <label>Group rotation done?<select id="groupRotationDone"><option>No</option><option>Yes</option></select></label>
+            <label>Worksheet used?<select id="worksheetUsed"><option>No</option><option>Yes</option></select></label>
+            <label>Project work given?<select id="projectGiven"><option>No</option><option>Yes</option></select></label>
+            <label>Class discipline<input id="classDiscipline" placeholder="Good / Normal / Needs care"></label>
+            <label>Time spent<input id="timeSpent" placeholder="45 minutes"></label>
+            <label class="full">Materials used<textarea id="materialsUsed"></textarea></label>
+            <label class="full">What went well<textarea id="wentWell"></textarea></label>
+            <label class="full">Problems faced<textarea id="problemsFaced"></textarea></label>
+            <label class="full">Next class plan<textarea id="nextPlan"></textarea></label>
+            <label class="full">Teacher reflection<textarea id="teacherReflection"></textarea></label>
+            <div class="full">
+              <h3>Student Understanding Tracking</h3>
+              <p class="hint">After selecting class, all students of that class appear below.</p>
+              <div id="understandingList" class="student-understanding"></div>
+            </div>
+            <div class="form-actions full"><button type="submit">Save Daily Activity</button><button type="button" class="secondary" id="clearActivityForm">Clear</button></div>
+          </form>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Class</th><th>Subject</th><th>Chapter</th><th>Topic</th><th>Completed</th><th>Actions</th></tr></thead><tbody id="activityTable"></tbody></table></div></div>
+        </section>
+
+        <section id="support" class="page">
+          <div class="page-title"><h2>Weak Student / Support Needed</h2><p>Automatically collected from understanding, attendance, homework, copy work, oral answer, and ALI records.</p></div>
+          <div class="panel filters">
+            <label>Class<select id="supportClassFilter"></select></label>
+            <label>Subject<select id="supportSubjectFilter"></select></label>
+            <label>Teacher<select id="supportTeacherFilter"></select></label>
+            <label>Status<select id="supportStatusFilter"></select></label>
+            <button type="button" id="printSupport">Print Support List</button>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Subject</th><th>Topic</th><th>Teacher</th><th>Date</th><th>Problem</th><th>Support Action</th><th>Follow-up Date</th><th>Status</th><th>Parent Meeting</th><th>Principal Note</th></tr></thead><tbody id="supportTable"></tbody></table></div></div>
+        </section>
+
+        <section id="parents" class="page">
+          <div class="page-title"><h2>Parent Follow-Up Tracker</h2><p>Phone calls, meetings, WhatsApp, and notices.</p></div>
+          <form id="parentForm" class="panel form-grid">
+            <input type="hidden" id="parentRecordId">
+            <label>Student name<select id="parentStudent"></select></label>
+            <label>Class<input id="parentClass" readonly></label>
+            <label>Parent name<input id="parentFollowName"></label>
+            <label>Parent phone<input id="parentFollowPhone"></label>
+            <label>Reason for follow-up<input id="followReason"></label>
+            <label>Teacher name<select id="parentTeacher"></select></label>
+            <label>Date<input id="followDate" type="date"></label>
+            <label>Follow-up type<select id="followType"><option>Phone Call</option><option>Meeting</option><option>WhatsApp</option><option>Written Notice</option></select></label>
+            <label class="full">Discussion summary<textarea id="discussionSummary"></textarea></label>
+            <label class="full">Parent response<textarea id="parentResponse"></textarea></label>
+            <label>Next follow-up date<input id="nextFollowDate" type="date"></label>
+            <label>Status<select id="parentFollowStatus"><option>Pending</option><option>Done</option><option>Need Again</option><option>Closed</option></select></label>
+            <div class="form-actions full"><button type="submit">Save Follow-Up</button><button type="button" class="secondary" id="clearParentForm">Clear</button></div>
+          </form>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Parent</th><th>Phone</th><th>Reason</th><th>Teacher</th><th>Date</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody id="parentTable"></tbody></table></div></div>
+        </section>
+
+        <section id="attendance" class="page">
+          <div class="page-title"><h2>Attendance Tracking</h2><p>Daily attendance and risk detection.</p></div>
+          <form id="attendanceForm" class="panel form-grid">
+            <input type="hidden" id="attendanceRecordId">
+            <label>Date<input id="attendanceDate" type="date" required></label>
+            <label>Class<select id="attendanceClass" required></select></label>
+            <label>Teacher<select id="attendanceTeacher" required></select></label>
+            <div class="full"><h3>Class Roster</h3><div id="attendanceRoster" class="student-understanding"></div></div>
+            <div class="form-actions full"><button type="submit">Save Attendance</button><button type="button" class="secondary" id="clearAttendanceForm">Clear</button></div>
+          </form>
+          <div class="two-column">
+            <div class="panel"><h3>Attendance Report</h3><div id="attendanceReport" class="summary-list"></div></div>
+            <div class="panel"><h3>Repeated Attendance Risk</h3><div class="table-wrap compact-table"><table><thead><tr><th>Student</th><th>Class</th><th>Risk</th><th>Absent 7 Records</th><th>Absent Month</th><th>Late Count</th></tr></thead><tbody id="attendanceRiskTable"></tbody></table></div></div>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Class</th><th>Teacher</th><th>Present</th><th>Absent</th><th>Late</th><th>Leave</th><th>Actions</th></tr></thead><tbody id="attendanceTable"></tbody></table></div></div>
+        </section>
+
+        <section id="homework" class="page">
+          <div class="page-title"><h2>Homework and Copy Checking Tracker</h2><p>Track homework completion and copy maintenance.</p></div>
+          <form id="homeworkForm" class="panel form-grid">
+            <input type="hidden" id="homeworkRecordId">
+            <label>Date<input id="homeworkDate" type="date" required></label>
+            <label>Teacher<select id="homeworkTeacher"></select></label>
+            <label>Class<select id="homeworkClass"></select></label>
+            <label>Subject<select id="homeworkSubject"></select></label>
+            <label>Homework given<select id="homeworkGivenTracker"><option>Yes</option><option>No</option></select></label>
+            <label>Homework checked<select id="homeworkCheckedTracker"><option>Yes</option><option>Partially</option><option>No</option></select></label>
+            <label>Students completed<input id="homeworkCompletedCount" type="number" min="0"></label>
+            <label>Students incomplete<input id="homeworkIncompleteCount" type="number" min="0"></label>
+            <label>Copy checked<select id="copyCheckedTracker"><option>Yes</option><option>Partially</option><option>No</option></select></label>
+            <label>Copy not checked<input id="copyNotCheckedCount" type="number" min="0"></label>
+            <label class="full">Names of incomplete students<textarea id="incompleteStudentNames"></textarea></label>
+            <label class="full">Copy quality remarks<textarea id="copyQualityRemarks"></textarea></label>
+            <label class="full">Next action<textarea id="homeworkNextAction"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Homework/Copy Record</button><button type="button" class="secondary" id="clearHomeworkForm">Clear</button></div>
+          </form>
+          <div class="two-column">
+            <div class="panel"><h3>Homework Pending Students</h3><div id="homeworkPendingList" class="status-list"></div></div>
+            <div class="panel"><h3>Copy Incomplete Students</h3><div id="copyPendingList" class="status-list"></div></div>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Class</th><th>Subject</th><th>HW Checked</th><th>Incomplete</th><th>Copy Checked</th><th>Actions</th></tr></thead><tbody id="homeworkTable"></tbody></table></div></div>
+        </section>
+
+        <section id="practical" class="page">
+          <div class="page-title"><h2>Practical Work, Field Study, and Project Tracker</h2><p>Track real activities, evidence, skills, and outcomes.</p></div>
+          <form id="practicalForm" class="panel form-grid">
+            <input type="hidden" id="practicalRecordId">
+            <label>Date<input id="practicalDate" type="date" required></label>
+            <label>Teacher<select id="practicalTeacher"></select></label>
+            <label>Class<select id="practicalClass"></select></label>
+            <label>Subject<select id="practicalSubject"></select></label>
+            <label>Chapter<select id="practicalChapter"></select></label>
+            <label>Type<select id="practicalType"><option>Practical</option><option>Field Study</option><option>Project</option><option>Experiment</option><option>Group Activity</option></select></label>
+            <label>Activity title<input id="activityTitle"></label>
+            <label>Location<input id="activityLocation"></label>
+            <label>Completed?<select id="practicalCompleted"><option>Yes</option><option>Partial</option><option>No</option></select></label>
+            <label class="full">Materials used<textarea id="practicalMaterials"></textarea></label>
+            <label class="full">Student grouping<textarea id="studentGrouping"></textarea></label>
+            <label class="full">Skills developed<textarea id="skillsDeveloped"></textarea></label>
+            <label class="full">Evidence note<textarea id="evidenceNote"></textarea></label>
+            <label class="full">Learning outcome<textarea id="practicalOutcome"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Practical Record</button><button type="button" class="secondary" id="clearPracticalForm">Clear</button></div>
+          </form>
+          <div class="two-column">
+            <div class="panel"><h3>Weekly Practical Work</h3><div id="weeklyPracticalSummary" class="summary-list"></div></div>
+            <div class="panel"><h3>Classes With No Practical Activity</h3><div id="noPracticalClasses" class="status-list"></div></div>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Class</th><th>Subject</th><th>Type</th><th>Title</th><th>Completed</th><th>Actions</th></tr></thead><tbody id="practicalTable"></tbody></table></div></div>
+        </section>
+
+        <section id="cas" class="page">
+          <div class="page-title"><h2>Continuous Assessment System / CAS</h2><p>Score each student from 1 to 5 and auto-calculate grade and remarks.</p></div>
+          <form id="casForm" class="panel form-grid">
+            <input type="hidden" id="casRecordId">
+            <label>Date<input id="casDate" type="date"></label>
+            <label>Class<select id="casClass"></select></label>
+            <label>Student<select id="casStudent"></select></label>
+            <label>Subject<select id="casSubject"></select></label>
+            <label>Term<select id="casTerm"><option>First Term</option><option>Second Term</option><option>Third Term</option><option>Final Term</option></select></label>
+            <div id="casScores" class="score-grid full"></div>
+            <label>Total score<input id="casTotal" readonly></label>
+            <label>Percentage<input id="casPercentage" readonly></label>
+            <label>Grade<input id="casGrade" readonly></label>
+            <label>Remarks<input id="casRemarks" readonly></label>
+            <div class="form-actions full"><button type="submit">Save CAS Record</button><button type="button" class="secondary" id="clearCasForm">Clear</button></div>
+          </form>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Class</th><th>Student</th><th>Subject</th><th>Term</th><th>%</th><th>Grade</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="casTable"></tbody></table></div></div>
+        </section>
+
+        <section id="ali" class="page">
+          <div class="page-title"><h2>ALI Academic Level Indicator</h2><p>Update student academic levels and improvement history.</p></div>
+          <form id="aliForm" class="panel form-grid">
+            <input type="hidden" id="aliRecordId">
+            <label>Date<input id="aliDate" type="date"></label>
+            <label>Class<select id="aliClass"></select></label>
+            <label>Student<select id="aliStudent"></select></label>
+            <label>Subject<select id="aliSubject"></select></label>
+            <label>Level<select id="aliLevel"><option value="1">Level 1: Beginner</option><option value="2">Level 2: Basic</option><option value="3">Level 3: Developing</option><option value="4">Level 4: Good</option><option value="5">Level 5: Advanced</option></select></label>
+            <label class="full">Remarks<textarea id="aliRemarks"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save ALI Update</button><button type="button" class="secondary" id="clearAliForm">Clear</button></div>
+          </form>
+          <div class="two-column">
+            <div class="panel"><h3>Class ALI Summary</h3><div id="aliSummaryBars" class="bars"></div></div>
+            <div class="panel"><h3>Weak Area Report</h3><div id="aliWeakList" class="status-list"></div></div>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Class</th><th>Student</th><th>Subject</th><th>Level</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="aliTable"></tbody></table></div></div>
+        </section>
+
+        <section id="performance" class="page">
+          <div class="page-title"><h2>Teacher Performance Monitoring</h2><p>Automatic teacher score plus principal notes.</p></div>
+          <form id="performanceNoteForm" class="panel form-grid">
+            <input type="hidden" id="performanceNoteId">
+            <label>Teacher<select id="performanceTeacher"></select></label>
+            <label>Note type<select id="performanceNoteType"><option>Observation Note</option><option>Appreciation Note</option><option>Warning Note</option><option>Training Needed</option></select></label>
+            <label>Date<input id="performanceNoteDate" type="date"></label>
+            <label class="full">Note<textarea id="performanceNoteText"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Principal Note</button><button type="button" class="secondary" id="clearPerformanceNoteForm">Clear</button></div>
+          </form>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Score</th><th>Status</th><th>Daily</th><th>Plan</th><th>Understanding</th><th>HW</th><th>Copy</th><th>Practical</th><th>Field</th><th>Follow-up</th><th>Notes</th></tr></thead><tbody id="performanceTable"></tbody></table></div></div>
+          <div class="panel"><h3>Principal Notes</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Type</th><th>Note</th><th>Actions</th></tr></thead><tbody id="performanceNoteTable"></tbody></table></div></div>
+        </section>
+
+        <section id="observations" class="page">
+          <div class="page-title"><h2>Principal Classroom Observation</h2><p>Score classroom teaching practice from 1 to 5.</p></div>
+          <form id="observationForm" class="panel form-grid">
+            <input type="hidden" id="observationRecordId">
+            <label>Date<input id="observationDate" type="date"></label>
+            <label>Teacher observed<select id="observationTeacher"></select></label>
+            <label>Class<select id="observationClass"></select></label>
+            <label>Subject<select id="observationSubject"></select></label>
+            <label>Time<input id="observationTime" type="time"></label>
+            <div id="observationScores" class="score-grid full"></div>
+            <label class="full">Overall remarks<textarea id="observationRemarks"></textarea></label>
+            <label class="full">Action required<textarea id="observationAction"></textarea></label>
+            <div class="form-actions full"><button type="submit">Save Observation</button><button type="button" class="secondary" id="clearObservationForm">Clear</button></div>
+          </form>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Teacher</th><th>Class</th><th>Subject</th><th>Average</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="observationTable"></tbody></table></div></div>
+        </section>
+
+        <section id="reports" class="page">
+          <div class="page-title"><h2>Report Center</h2><p>Search, filter, print, and export academic reports.</p></div>
+          <div class="panel form-grid">
+            <label>Report type<select id="reportType"></select></label>
+            <label>From date<input id="reportFrom" type="date"></label>
+            <label>To date<input id="reportTo" type="date"></label>
+            <label>Class<select id="reportClass"></select></label>
+            <label>Teacher<select id="reportTeacher"></select></label>
+            <label>Subject<select id="reportSubject"></select></label>
+            <label>Student<input id="reportStudent" placeholder="Student name"></label>
+            <label>Status<input id="reportStatus" placeholder="Any status"></label>
+            <label>Term<select id="reportTerm"><option>All Terms</option><option>First Term</option><option>Second Term</option><option>Third Term</option><option>Final Term</option></select></label>
+            <label>Month<input id="reportMonth" type="month"></label>
+            <label class="full">Search<input id="reportSearch" placeholder="Search inside selected report"></label>
+            <div class="form-actions full"><button type="button" id="runReport">Run Report</button><button type="button" id="printReport">Print Report</button><button type="button" id="exportReportCsv">Export CSV</button></div>
+          </div>
+          <div id="reportOutput" class="panel report-output"></div>
+        </section>
+
+        <section id="backup" class="page">
+          <div class="page-title"><h2>Data Backup and Restore</h2><p>Export, import, demo data, and protected reset.</p></div>
+          <div class="panel form-grid">
+            <button type="button" id="exportJson">Export Full Backup JSON</button>
+            <label class="file-label">Import Backup JSON<input id="importJson" type="file" accept=".json,application/json"></label>
+            <button type="button" id="loadDemoData">Load Demo Data</button>
+            <label class="full danger-zone">Reset All Data<input id="resetConfirm" placeholder="Type DELETE to confirm"></label>
+            <button type="button" class="danger" id="resetData">Reset All Data</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
